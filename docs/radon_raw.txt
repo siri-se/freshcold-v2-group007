@@ -1,0 +1,24 @@
+coldstore_legacy.py
+    LOC: 331
+    LLOC: 197
+    SLOC: 266
+    Comments: 35
+    Single comments: 30
+    Multi: 0
+    Blank: 35
+    - Comment Stats
+        (C % L): 11%
+        (C % S): 13%
+        (C + M % L): 11%
+** Total **
+    LOC: 331
+    LLOC: 197
+    SLOC: 266
+    Comments: 35
+    Single comments: 30
+    Multi: 0
+    Blank: 35
+    - Comment Stats
+        (C % L): 11%
+        (C % S): 13%
+        (C + M % L): 11%

@@ -1,0 +1,12 @@
+coldstore_legacy.py
+    F 217:0 simulate_sensor_telemetry - B (8)
+    F 294:0 main_menu - B (8)
+    F 117:0 process_inbound - B (7)
+    F 180:0 process_outbound_order - A (5)
+    F 87:0 load_data_from_disk - A (3)
+    F 274:0 view_inventory_status - A (3)
+    F 106:0 save_data_to_disk - A (2)
+    F 24:0 init_system_data - A (1)
+
+8 blocks (classes, functions, methods) analyzed.
+Average complexity: A (4.625)
