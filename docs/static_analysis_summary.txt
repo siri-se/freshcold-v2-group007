@@ -1,0 +1,74 @@
+STATIC ANALYSIS SUMMARY: coldstore_legacy.py
+==============================================================================
+Total lines: 331 | Functions: 8 | Module-level variables: 6
+
+[1] FUNCTIONS (start-end, LOC)
+------------------------------------------------------------------------------
+init_system_data             lines  24-84   LOC  61
+load_data_from_disk          lines  87-104  LOC  18
+save_data_to_disk            lines 106-114  LOC   9
+process_inbound              lines 117-178  LOC  62
+process_outbound_order       lines 180-214  LOC  35
+simulate_sensor_telemetry    lines 217-271  LOC  55
+view_inventory_status        lines 274-291  LOC  18
+main_menu                    lines 294-328  LOC  35
+
+[2] GLOBAL VARIABLES PER FUNCTION
+------------------------------------------------------------------------------
+init_system_data
+    global statement : global_inventory, global_sensors
+    referenced       : global_inventory @ 27
+load_data_from_disk
+    global statement : global_inventory
+    referenced       : DATA_FILE_PATH @ 90, 92
+    referenced       : global_inventory @ 95
+save_data_to_disk
+    global statement : global_inventory
+    referenced       : DATA_FILE_PATH @ 110
+    referenced       : global_inventory @ 111
+process_inbound
+    global statement : global_inventory
+    referenced       : global_inventory @ 129, 133, 135, 157
+process_outbound_order
+    global statement : global_inventory
+    referenced       : global_inventory @ 187, 191
+simulate_sensor_telemetry
+    global statement : global_inventory, global_sensors
+    referenced       : global_inventory @ 256
+    referenced       : global_sensors @ 252
+view_inventory_status
+    global statement : global_inventory
+    referenced       : global_inventory @ 281
+main_menu
+    global statement : -
+    referenced       : DATA_FILE_PATH @ 300
+    referenced       : global_current_user @ 300
+
+[3] DECISION POINTS
+------------------------------------------------------------------------------
+function                          if    elif     for   while  except   total
+init_system_data                   0       0       0       0       0       0
+load_data_from_disk                1       0       0       0       1       2
+save_data_to_disk                  0       0       0       0       1       1
+process_inbound                    3       1       0       0       2       6
+process_outbound_order             3       0       0       0       1       4
+simulate_sensor_telemetry          3       2       2       0       0       7
+view_inventory_status              1       0       1       0       0       2
+main_menu                          1       5       0       1       0       7
+
+[4] INTERNAL CALLS (line -> callee)
+------------------------------------------------------------------------------
+init_system_data             -
+load_data_from_disk          101 -> init_system_data(), 103 -> init_system_data(), 104 -> save_data_to_disk()
+save_data_to_disk            -
+process_inbound              134 -> save_data_to_disk(), 172 -> save_data_to_disk()
+process_outbound_order       208 -> save_data_to_disk()
+simulate_sensor_telemetry    270 -> save_data_to_disk()
+view_inventory_status        -
+main_menu                    295 -> load_data_from_disk(), 313 -> view_inventory_status(), 315 -> process_inbound(), 317 -> process_outbound_order(), 319 -> simulate_sensor_telemetry(), 321 -> save_data_to_disk(), 325 -> save_data_to_disk()
+
+Call sites of save_data_to_disk(): 7
+
+[5] MODULE-LEVEL VARIABLES NEVER REFERENCED IN ANY FUNCTION
+------------------------------------------------------------------------------
+global_system_logs (line 18), global_is_locked (line 20)
